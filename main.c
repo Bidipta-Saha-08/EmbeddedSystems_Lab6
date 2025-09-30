@@ -57,7 +57,7 @@ int main()
 
 void systick_handler(void)
 {
-    GPIO_PORTF_DATA_R ^= GREEN_LED;
+    GPIO_PORTF_DATA_R ^= RED_LED;
 }
 
 void portf_handler(void)
@@ -67,11 +67,8 @@ void portf_handler(void)
         GPIO_PORTF_DATA_R ^= BLUE_LED;
         GPIO_PORTF_ICR_R |= SW2;
     }
-    if (GPIO_PORTF_MIS_R & SW1)
-    {
-            GPIO_PORTF_DATA_R ^= RED_LED;
-            GPIO_PORTF_ICR_R |= SW1;
-        }
+    
+
 }
 
 
